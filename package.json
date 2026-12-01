@@ -1,0 +1,58 @@
+{
+  "name": "enterprise-integration-automation",
+  "version": "1.0.0",
+  "description": "IntegrateFlow enterprise integration simulator and Playwright automation",
+  "scripts": {
+    "setup": "npm ci && playwright install && npm run build",
+    "build": "vite build",
+    "app:start": "npm run build && tsx scripts/app.ts start",
+    "app:stop": "tsx scripts/app.ts stop",
+    "app:serve": "npm run build && tsx application/backend/server.ts",
+    "test": "playwright test",
+    "test:smoke": "playwright test --project=service --project=chromium --grep @smoke",
+    "test:ui": "playwright test --project=chromium tests/ui",
+    "test:api": "playwright test --project=service tests/api tests/security",
+    "test:db": "playwright test --project=service tests/database",
+    "test:e2e": "playwright test --project=chromium --grep @e2e",
+    "test:regression": "playwright test --project=service --project=chromium --grep @regression",
+    "test:headed": "playwright test --project=chromium --headed",
+    "test:cross-browser": "playwright test --project=chromium --project=firefox --project=webkit",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "report": "tsx scripts/report.ts"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "dotenv": "17.4.2",
+    "exceljs": "4.4.0",
+    "express": "5.3.0",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "10.6.0",
+    "@playwright/test": "1.65.1",
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "prettier": "3.10.1",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "7.3.8"
+  },
+  "overrides": {
+    "exceljs": {
+      "uuid": "11.1.1"
+    }
+  },
+  "private": true
+}

@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+
+# Local authentication state
+playwright/.auth/
+**/storageState.json
+
+# Generated build and test output
+dist/
+coverage/
+test-results/
+playwright-report/
+reports/*
+!reports/.gitkeep
+
+# Local runtime and temporary files
+.app.pid
+*.pid
+*.log
+*.tmp
+*.swp
+
+# Local credentials and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Operating system files
+.DS_Store
+Thumbs.db
