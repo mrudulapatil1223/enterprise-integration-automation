@@ -35,3 +35,42 @@ reports/*
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Local environments and package credentials
+.envrc
+.pypirc
+.netrc
+.venv/
+venv/
+__pycache__/
+
+# Playwright authentication and local traces
+.auth/
+auth-state*.json
+storage-state*.json
+storageState*.json
+/screenshots/
+/traces/
+*.trace
+*.har
+trace.zip
+
+# Private keys and local certificates
+*.privkey
+*.crt
+*.cer
+*.der
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+
+# Local databases and sidecar files
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*

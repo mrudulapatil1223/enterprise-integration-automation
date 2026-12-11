@@ -1,5 +1,7 @@
 # IntegrateFlow
 
+[![CI status](https://github.com/mrudulapatil1223/enterprise-integration-automation/actions/workflows/playwright.yml/badge.svg?branch=main)](https://github.com/mrudulapatil1223/enterprise-integration-automation/actions/workflows/playwright.yml)
+
 IntegrateFlow is a fictional enterprise integration workspace and its Playwright automation suite. It models the handoff from connection validation through field mapping, execution, monitoring and recovery using synthetic data.
 
 ```mermaid
@@ -15,6 +17,8 @@ flowchart LR
 ```
 
 ## Getting started
+
+[Sample execution report](docs/sample-execution.md).
 
 Install Node.js 24, npm, and Docker with Compose. Open a terminal in the repository root and run the following commands. On Windows, use `npm.cmd` if PowerShell blocks `npm.ps1`.
 
@@ -67,12 +71,24 @@ React and Vite provide the UI. Express validates contracts with Zod and persists
 
 The local generated reports from 1 December 2026 show a completed full run with 95 passing executions (32.8 seconds) and a smoke run with 12 passing executions (10.4 seconds). These are historical local results, not results from this publication review. Generated reports and traces are excluded from Git; this summary and the sanitized screenshots are retained for portfolio review.
 
-For this publication review, ESLint, TypeScript validation and the production build passed. Playwright listed 95 configured executions. A smoke rerun was attempted but could not start because PostgreSQL was unavailable at `127.0.0.1:5432` and Docker was not installed. The current review therefore does not claim a fresh passing test run.
+In the 11 December 2026 audit, ESLint, TypeScript validation and the production build passed in a clean checkout. The full suite passed all 95 executions locally against native PostgreSQL 17, including Chromium, Firefox and WebKit. The published GitHub Actions workflow passed 71 Chromium and service regression tests with PostgreSQL in Docker Compose.
 
-GitHub Actions installs dependencies with `npm ci`, validates lint and types, and runs smoke tests on pull requests. Run the **IntegrateFlow validation** workflow manually for regression. Its artifacts include custom reports, Playwright HTML and available failure evidence.
+GitHub Actions installs dependencies with `npm ci`, validates lint and types, and runs smoke tests on pull requests. Pushes to `main` and manual runs of **IntegrateFlow validation** execute the full service, Chromium, Firefox and WebKit projects against PostgreSQL in Docker Compose. The workflow uploads custom reports, Playwright HTML and available failure evidence.
 
 - [Architecture](docs/architecture.md)
 - [Test strategy](docs/test-strategy.md)
 - [Test scenarios](docs/test-scenarios.md)
 - [Technical decisions](docs/technical-decisions.md)
 - [Known limitations and future enhancements](docs/known-limitations.md)
+
+### Author & Copyright
+
+Developed by Mrudula Patil.
+
+GitHub: [https://github.com/mrudulapatil1223](https://github.com/mrudulapatil1223)
+
+Copyright © 2026 Mrudula Patil. All rights reserved.
+
+This project is developed as a professional portfolio to demonstrate software quality engineering, automation testing and AI testing skills, as applicable to the project.
+
+Unauthorized reproduction, redistribution or commercial use is prohibited, except as permitted by applicable law or GitHub's Terms of Service.

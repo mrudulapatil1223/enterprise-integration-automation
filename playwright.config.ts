@@ -30,7 +30,7 @@ export default defineConfig({
   webServer: {
     command: 'npm run app:serve',
     url: config.baseURL + '/health',
-    reuseExistingServer: true,
+    reuseExistingServer: !process.env.CI,
     timeout: 60000,
   },
 });

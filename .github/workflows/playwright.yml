@@ -1,5 +1,7 @@
 name: IntegrateFlow validation
 on:
+  push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -11,23 +13,28 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - name: Install Chromium for pull request smoke tests
+        if: github.event_name == 'pull_request'
+        run: npx playwright install --with-deps chromium
+      - name: Install all browsers for main and manual validation
+        if: github.event_name != 'pull_request'
+        run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run lint
       - run: npm run typecheck
       - run: docker compose up -d --wait
       - name: Run pull request smoke scenarios
         if: github.event_name == 'pull_request'
         run: npm run test:smoke
-      - name: Run manually triggered regression scenarios
-        if: github.event_name == 'workflow_dispatch'
-        run: npm run test:regression
-      - uses: actions/upload-artifact@v4
+      - name: Run all service and browser projects
+        if: github.event_name != 'pull_request'
+        run: npm test
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: playwright-results
