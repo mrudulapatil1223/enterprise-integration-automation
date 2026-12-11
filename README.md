@@ -71,7 +71,7 @@ React and Vite provide the UI. Express validates contracts with Zod and persists
 
 The local generated reports from 1 December 2026 show a completed full run with 95 passing executions (32.8 seconds) and a smoke run with 12 passing executions (10.4 seconds). These are historical local results, not results from this publication review. Generated reports and traces are excluded from Git; this summary and the sanitized screenshots are retained for portfolio review.
 
-In the 11 December 2026 audit, ESLint, TypeScript validation and the production build passed in a clean checkout. The full suite passed all 95 executions locally against native PostgreSQL 17, including Chromium, Firefox and WebKit. The published GitHub Actions workflow passed 71 Chromium and service regression tests with PostgreSQL in Docker Compose.
+In the 11 December 2026 audit, ESLint, TypeScript validation and the production build passed in a clean checkout. The full suite passed all 95 executions locally against native PostgreSQL 17. The updated workflow also passed 95 executions with PostgreSQL in Docker Compose across the service, Chromium, Firefox and WebKit projects. [View the hosted run](https://github.com/mrudulapatil1223/enterprise-integration-automation/actions/runs/48738114606).
 
 GitHub Actions installs dependencies with `npm ci`, validates lint and types, and runs smoke tests on pull requests. Pushes to `main` and manual runs of **IntegrateFlow validation** execute the full service, Chromium, Firefox and WebKit projects against PostgreSQL in Docker Compose. The workflow uploads custom reports, Playwright HTML and available failure evidence.
 
